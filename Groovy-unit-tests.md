@@ -1,6 +1,9 @@
 ## INTRODUCTION
 This article contains the experience gained in the process of Groovy scripts development.
-Due to the specifics of the project the only libraries for testing our team could use were JUnit + Mockito. 
+Due to the specifics of the project the only libraries for testing our team could use were JUnit + Mockito. Here you can find different ways of mocking in Groovy scripts tests which can help you to write effective unit tests. All 3 methods can be combined in one test if it is necessary.
+ 
 ## MOCKITO
+First of all it should be mentioned that using Mockito in Groovy is little different from using in Java.
 ## METACLASS
+https://groovy-lang.org/testing.html
 ## MOCKFOR
