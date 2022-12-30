@@ -58,5 +58,5 @@ Also more complicated list with entities can be mapped and transformed in annota
 <br>`@MapConstructor(post = { authorInfoList = args?.authorsDetails?.collect { it -> it.info as AuthorInfo} })`
 <br>`class BookSpecification`
 <br>`......`
-<br>`List authorsDetails`
+<br>`List authorsDetails = null`
 <br>`List<AuthorInfo> authorInfoList`
