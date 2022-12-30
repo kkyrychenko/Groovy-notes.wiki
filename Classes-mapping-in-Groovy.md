@@ -12,8 +12,10 @@ Map and class to be cast to:
     `Long id`
     `String type`
 `}`
-	In such case after such casting: `bookMap as Book` the **Book** object will be created but all fields will have **null** values, because `state` property is missing in the class.
-	To avoid this issue the AST annotation can be used above the class: 
+
+For this case after such casting: `bookMap as Book` the **Book** object is creating but all fields will have **null** values because `state` property is missing in the class.
+
+To avoid this issue the AST annotation can be used above the class: 
 [MapConstructor](https://docs.groovy-lang.org/latest/html/documentation/core-metaprogramming.html#xform-MapConstructor)
 `@MapConstructor`
 	In case of appearing the entries in the map that are NOT represented with the class fields, the exception will be thrown:
