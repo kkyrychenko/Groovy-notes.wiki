@@ -3,15 +3,15 @@ Objects represented with Map can be cast to Groovy classes. There is an issue wi
 
 [Casting issue](https://stackoverflow.com/questions/59423991/groovy-as-keyword-for-map-class-binding)
 
-	E.g.:
- 	Map and class to be cast to:
-//map
-def bookMap = [id: 1, type: 'Book', state: 'NEW']
-//class to be cast to
-class Book {
-    Long id
-    String type
-}
+E.g.:
+Map and class to be cast to:
+`//map`
+`def bookMap = [id: 1, type: 'Book', state: 'NEW']`
+`//class to be cast to`
+`class Book {`
+    `Long id`
+    `String type`
+`}`
 	In such case after such casting: `bookMap as Book` the **Book** object will be created but all fields will have **null** values, because `state` property is missing in the class.
 	To avoid this issue the AST annotation can be used above the class: 
 [MapConstructor](https://docs.groovy-lang.org/latest/html/documentation/core-metaprogramming.html#xform-MapConstructor)
