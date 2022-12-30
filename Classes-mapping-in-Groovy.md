@@ -1,5 +1,5 @@
 ### The issue 	
-Objects represented with Map can be cast to Groovy classes. There is an issue with such casting: if you put entries to your map which are NOT represented by the class fields, Groovy does not initialize the object but creates a proxy of the class instead. For more information:
+Objects represented with Map can be cast to Groovy classes. There is an issue with such casting: if you put entries to your map which are NOT represented with the class fields, Groovy does not initialize the object but creates a proxy of the class instead. For more information:
 
 [httptackoverflow.com/questions/59423991/groovy-as-keyword-for-map-class-binding](https://stackoverflow.com/questions/59423991/groovy-as-keyword-for-map-class-binding)
 	E.g.:
