@@ -57,10 +57,10 @@ where `Dependency`:
 Also more complicated list with entities can be mapped and transformed in annotation. It helps to avoid many transformations in code and create new more useful and readable lists with specific or only necessary information. E.g.:
 
 <br>`@MapConstructor(post = {`
-<br>`children = args?.authorsDetails?.collect { it -> it.info as AuthorInfo}`
+<br>`authorInfoList = args?.authorsDetails?.collect { it -> it.info as AuthorInfo}`
 <br>`})`
 
 <br>`class BookSpecification`
 <br>`......`
 <br>`List authorsDetails`
-<br>`List<AuthorInfo> children`
+<br>`List<AuthorInfo> authorInfoList`
