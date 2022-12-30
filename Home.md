@@ -1,1 +1,1 @@
-Welcome to the groovy wiki!
+This page contains articles about Groovy features and issues.
