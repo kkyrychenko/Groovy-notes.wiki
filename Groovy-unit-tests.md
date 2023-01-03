@@ -6,7 +6,6 @@ Due to the specifics of the project the only libraries for testing our team coul
 First of all it should be mentioned that using Mockito in Groovy is not much different from using in Java. All the third party classes can be mocked with @Mock annotation as in JAVA. E.g.:
 
 `@Mock`
-
 `private AddressService addressService`
 # TBD
 ## METACLASS
