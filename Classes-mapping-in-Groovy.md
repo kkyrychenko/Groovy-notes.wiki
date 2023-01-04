@@ -48,7 +48,7 @@ class BookSpecificationData {
 ### 3. Lists of objects mapping
 Also `@MapConstructor` annotation helps in casting list of objects with **post** attribute. In such case objects of the list are casting after the other fields. E.g.:
 ```
-@MapConstructor(post = {dependencies = args?.dependencies?.collect { it as Dependency})`
+@MapConstructor(post = {dependencies = args?.dependencies?.collect { it as Dependency})
 class BookSpecification {
   Long id
   String key
