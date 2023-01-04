@@ -3,14 +3,16 @@ Objects represented with Map can be cast to Groovy classes. There is an issue wi
 
 E.g.:
 Map and class to be cast to:
-<br>`//map`</br>
-<br>`def bookMap = [id: 1, type: 'Book', state: 'NEW']`
-<br>`...`
-<br>`//class to be cast to`
-<br>`class Book {`
-<br>&nbsp; &nbsp; `Long id`
-<br>&nbsp; &nbsp; `String type`
-<br>`}`
+```
+//map
+def bookMap = [id: 1, type: 'Book', state: 'NEW']
+...
+//class to be cast to
+class Book {
+  Long id
+  String type
+}
+```
 
 For this case after such casting: `bookMap as Book` the **Book** object is creating but all fields will have **null** values because `state` property is missing in the class.
 
