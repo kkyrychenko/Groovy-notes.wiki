@@ -5,7 +5,7 @@ E.g.:
 Map and class to be cast to:
 <br>`//map`</br>
 <br>`def bookMap = [id: 1, type: 'Book', state: 'NEW']`
-
+<br>`...`
 <br>`//class to be cast to`
 <br>`class Book {`
 <br>&nbsp; &nbsp; `Long id`
