@@ -20,7 +20,9 @@ To avoid this issue the AST annotation can be used above the class:
 [MapConstructor](https://docs.groovy-lang.org/latest/html/documentation/core-metaprogramming.html#xform-MapConstructor): `@MapConstructor`
 
 In case of appearing any keys in the map that are **NOT** represented with the class fields the exception will be thrown:
-`error: org.codehaus.groovy.runtime.typehandling.GroovyCastException: Error casting map to groovy.examples.library.Book, Reason: null org.codehaus.groovy.runtime.DefaultGroovyMethods.asType(DefaultGroovyMethods.java:11819)`
+```
+error: org.codehaus.groovy.runtime.typehandling.GroovyCastException: Error casting map to groovy.examples.library.Book, Reason: null org.codehaus.groovy.runtime.DefaultGroovyMethods.asType(DefaultGroovyMethods.java:11819)
+```
 	
 ### 2. Single object mapping
 The example of correct mapping:
@@ -41,24 +43,29 @@ The same annotation should be set above the class which describes **data** field
 
 ### 3. Lists of objects mapping
 Also `@MapConstructor` annotation helps in casting list of objects with **post** attribute. In such case objects of the list are casting after the other fields. E.g.:
-<br>`@MapConstructor(post = {dependencies = args?.dependencies?.collect { it as Dependency})`
-<br>`class BookSpecification {`
-<br>&nbsp; &nbsp; `Long id`
-<br>&nbsp; &nbsp; `String key`
-<br>&nbsp; &nbsp; `String name`
-<br>&nbsp; &nbsp; `BookSpecificationData data`
-<br>&nbsp; &nbsp; `List<Dependency> dependencies`
-<br>`}`
+```
+@MapConstructor(post = {dependencies = args?.dependencies?.collect { it as Dependency})`
+class BookSpecification {
+  Long id
+  String key
+  String name
+  BookSpecificationData data
+  List<Dependency> dependencies
+}
+```
 
 where `Dependency`:
-<br>`class Dependency {`
-<br>&nbsp; &nbsp; `String dependencyType`
-<br>&nbsp; &nbsp; `List<Map> dependencyIds`
-<br>`}`
+```
+class Dependency {
+  String dependencyType
+  List<Map> dependencyIds
+}
+```
 
 Also more complicated list with entities can be mapped and transformed in annotation. It helps to avoid many transformations in code and create new more useful and readable lists with specific or only necessary information. E.g.:
-<br>`@MapConstructor(post = { authorInfoList = args?.authorsDetails?.collect { it -> it.info as AuthorInfo} })`
-<br>`class BookSpecification`
-<br>`......`
-<br>`List authorsDetails = null`
-<br>`List<AuthorInfo> authorInfoList`
+```
+@MapConstructor(post = { authorInfoList = args?.authorsDetails?.collect { it -> it.info as AuthorInfo} })
+class BookSpecification
+......
+  List authorsDetails = null
+  List<AuthorInfo> authorInfoList
