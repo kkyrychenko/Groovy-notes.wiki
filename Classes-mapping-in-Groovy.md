@@ -1,4 +1,4 @@
-### The issue 	
+### 1. The issue 	
 Objects represented with Map can be cast to Groovy classes. There is an issue with such casting: if you put keys to your map which are **NOT** represented with the class fields Groovy does not initialize the object but creates a proxy of the class instead. Also you do not get any errors. For more information: [casting issue](https://stackoverflow.com/questions/59423991/groovy-as-keyword-for-map-class-binding)
 
 E.g.:
@@ -20,7 +20,7 @@ To avoid this issue the AST annotation can be used above the class:
 In case of appearing any keys in the map that are **NOT** represented with the class fields the exception will be thrown:
 `error: org.codehaus.groovy.runtime.typehandling.GroovyCastException: Error casting map to groovy.examples.library.Book, Reason: null org.codehaus.groovy.runtime.DefaultGroovyMethods.asType(DefaultGroovyMethods.java:11819)`
 	
-### Single object mapping
+### 2. Single object mapping
 The example of correct mapping:
 E.g.: class `BookSpecification` with **data** field:	
 <br>`@MapConstructor`
@@ -37,7 +37,7 @@ The same annotation should be set above the class which describes **data** field
 <br>&nbsp; &nbsp; `Integer number`
 <br>`}`
 
-### Lists of objects mapping
+### 3. Lists of objects mapping
 Also `@MapConstructor` annotation helps in casting list of objects with **post** attribute. In such case objects of the list are casting after the other fields. E.g.:
 <br>`@MapConstructor(post = {dependencies = args?.dependencies?.collect { it as Dependency})`
 <br>`class BookSpecification {`
