@@ -26,20 +26,24 @@ error: org.codehaus.groovy.runtime.typehandling.GroovyCastException: Error casti
 	
 ### 2. Single object mapping
 The example of correct mapping:
-E.g.: class `BookSpecification` with **data** field:	
-<br>`@MapConstructor`
-<br>`class BookSpecification {`
-<br>&nbsp; &nbsp; `Long id`
-<br>&nbsp; &nbsp; `String key`
-<br>&nbsp; &nbsp; `String name`
-<br>&nbsp; &nbsp; `BookSpecificationData data`
-<br>`}`
+E.g.: class `BookSpecification` with **data** field:
+```	
+@MapConstructor
+class BookSpecification {
+  Long id
+  String key
+  String name
+  BookSpecificationData data
+}
+```
 
 The same annotation should be set above the class which describes **data** field:
-<br>`@MapConstructor`
-<br>`class BookSpecificationData {`
-<br>&nbsp; &nbsp; `Integer number`
-<br>`}`
+```
+@MapConstructor
+class BookSpecificationData {
+  Integer number
+}
+```
 
 ### 3. Lists of objects mapping
 Also `@MapConstructor` annotation helps in casting list of objects with **post** attribute. In such case objects of the list are casting after the other fields. E.g.:
@@ -65,7 +69,8 @@ class Dependency {
 Also more complicated list with entities can be mapped and transformed in annotation. It helps to avoid many transformations in code and create new more useful and readable lists with specific or only necessary information. E.g.:
 ```
 @MapConstructor(post = { authorInfoList = args?.authorsDetails?.collect { it -> it.info as AuthorInfo} })
-class BookSpecification
-......
+class BookSpecification {
+  ......
   List authorsDetails = null
   List<AuthorInfo> authorInfoList
+```
