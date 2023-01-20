@@ -46,13 +46,13 @@ For more information see: https://groovy-lang.org/testing.html#testing_guide_emc
 
 ## MockFor
 
-MockFor is a mocking class from the Groovy library. It can be found in package: groovy.mock.interceptor package. This class can be used form mocking Groovy classes in the same way as Mockito allows mocking Java classes but in lager number of cases.
+MockFor is a mocking class from the Groovy library. It can be found in package: **groovy.mock.interceptor** package. This class can be used for mocking Groovy classes in the same way as Mockito allows mocking Java classes but in lager number of cases.
 To create a mock with MockFor class you need to define it:
 ```
 MockFor httpRequestService = new MockFor(HttpRequestService)
 ```
 where **HttpRequestService** is your Groovy class.
-After that you need to describe methods which are needed to be redefine:
+After that you need to describe methods which are needed to be redefined:
 ```
 httpRequestService.demand.post(1..2) { String url, Object body, Object... params ->
             return new ResponseEntity([:], HttpStatus.OK)
