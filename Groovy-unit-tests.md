@@ -1,9 +1,9 @@
 ## 0. Introduction
 This article contains the experience gained in the process of Groovy scripts development.
-Due to the specifics of the project the only libraries for testing our team could use were JUnit + Mockito. Here you can find different ways of mocking in Groovy scripts tests which can help you to write effective unit tests. All 3 methods can be combined in one test if it is necessary.
+Due to the specifics of the project the only libraries for testing our team could use were JUnit + Mockito. Here you can find different ways of mocking in Groovy scripts tests which can help you to write effective unit tests. All 3 methods can be combined in one test if it is necessary. **The first and the second methods allow to mock Java classes and the third one - Groovy classes.**
  
 ## 1. Mockito
-This way of mocking can be used if you have any third party classes in your **lepContext**.
+This way of mocking can be used if you have any third party **JAVA** classes in your **lepContext**.
 It should be mentioned that using Mockito in Groovy is not much different from using in Java and you can use all your previous experience with Mockito. All the third party classes can be mocked with **@Mock** annotation as in JAVA. E.g.:
 
 ```
