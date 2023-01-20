@@ -24,8 +24,26 @@ This method can be used for mocking objects which are initialized in the tested 
 <br>`RestTemplate restTemplate = new RestTemplate()`
 
 <br> is unable to be mocked with Mocktito. 
-<br>In this case we 
-<br>See: https://groovy-lang.org/testing.html#testing_guide_emc
+<br>In this case we can use a special Metaclass which allows to dynamically add methods, constructors, properties and static methods using a neat closure syntax.
+E.g.:
+```
+RestTemplate.metaClass.exchange = { url, method, requestEntity, responseType ->
+            new ResponseEntity<>(buildResponse(), HttpStatus.OK)
+        }
+```
+This example shows how to redefine the implementation of method **exchange**.
+Also such way of mocking works for static methods:
+```
+Library.metaClass.static.getAll << { def context-> [] }
+``` 
+The weak side of this way of mocking is necessity to remove the changes that were done to meta-class in the GroovyMetaClassRegistry:
+```
+GroovySystem.metaClassRegistry.setMetaClass(RestTemplate, null)
+
+```
+Otherwise those changes would be persistent across test method calls.
+
+For more information see: https://groovy-lang.org/testing.html#testing_guide_emc
 # TBD
 ## MOCKFOR
 
