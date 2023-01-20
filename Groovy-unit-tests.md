@@ -20,11 +20,11 @@ verify(addressService).save(any())
 
 ## Expando Meta-Class (EMC)
 This method can be used for mocking objects which are initialized in the tested class and are not able to be tested with Mockito. For example the field of the class:
-
-<br>`RestTemplate restTemplate = new RestTemplate()`
-
-<br> is unable to be mocked with Mocktito. 
-<br>In this case we can use a special Metaclass which allows to dynamically add methods, constructors, properties and static methods using a neat closure syntax.
+```
+RestTemplate restTemplate = new RestTemplate()
+```
+<br> is unable to be mocked with Mockito. 
+<br>In this case we can use a special MetaClass which allows to dynamically add methods, constructors, properties and static methods using a neat closure syntax.
 E.g.:
 ```
 RestTemplate.metaClass.exchange = { url, method, requestEntity, responseType ->
@@ -47,4 +47,16 @@ For more information see: https://groovy-lang.org/testing.html#testing_guide_emc
 # TBD
 ## MOCKFOR
 
-order matters
+MockFor is a mocking class from the Groovy library. It can be found in package: groovy.mock.interceptor package. This class can be used form mocking Groovy classes in the same way as Mockito allows mocking Java classes but in lager number of cases.
+To create a mock with MockFor class you need to define it:
+```
+MockFor httpRequestService = new MockFor(HttpRequestService)
+```
+where **HttpRequestService** is your Groovy class.
+After that you need to describe methods which are needed to be redefine:
+```
+httpRequestService.demand.post(1..2) { String url, Object body, Object... params ->
+            return new ResponseEntity([:], HttpStatus.OK)
+        }
+```
+where **post** - is a method from **HttpRequestService** class. Numbers in brackets define the count of method calls. You can redefine **static** or **private** methods in the same way. MockFor is able to mock them. By default the describing of the method means that this method is going to be executed at least once.
