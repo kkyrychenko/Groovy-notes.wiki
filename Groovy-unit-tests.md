@@ -19,7 +19,7 @@ verify(addressService).save(any())
 ```
 
 ## 2. Expando Meta-Class (EMC)
-This method is enabled fro **java.lang.Class** classes and can be used for mocking objects which are initialized in the tested class and are not able to be tested with Mockito. For example the field of the class:
+This method is enabled for **java.lang.Class** classes and can be used for mocking objects which are initialized in the tested class and are not able to be tested with Mockito. For example the field of the class:
 ```
 RestTemplate restTemplate = new RestTemplate()
 ```
